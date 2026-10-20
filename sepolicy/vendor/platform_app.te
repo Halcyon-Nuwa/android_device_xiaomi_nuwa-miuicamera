@@ -1,11 +1,15 @@
 type vendor_panel_info_prop;
 
-allow platform_app app_data_file:file execute;
-allow platform_app vendor_hal_camerapostproc_xiaomi_hwservice:hwservice_manager find;
+allow platform_app_36 app_data_file:file execute;
+allow platform_app_36 vendor_hal_camerapostproc_xiaomi_hwservice:hwservice_manager find;
 
-binder_call(platform_app, hal_camera_default)
+# Android 16 assigns MiuiCamera to platform_app_36.  Keep the camera
+# post-processing service reachable so MIVI can complete the final JPEG
+# instead of leaving MediaStore rows pending after quick-view saving.
+allow platform_app_36 vendor_hal_camerapostproc_xiaomi_hwservice:hwservice_manager find;
+binder_call(platform_app_36, hal_camera_default)
 
-get_prop(platform_app, vendor_camera_prop)
-get_prop(platform_app, vendor_fp_prop)
-get_prop(platform_app, vendor_display_prop)
-get_prop(platform_app, vendor_panel_info_prop)
+get_prop(platform_app_36, vendor_camera_prop)
+get_prop(platform_app_36, vendor_fp_prop)
+get_prop(platform_app_36, vendor_display_prop)
+get_prop(platform_app_36, vendor_panel_info_prop)
